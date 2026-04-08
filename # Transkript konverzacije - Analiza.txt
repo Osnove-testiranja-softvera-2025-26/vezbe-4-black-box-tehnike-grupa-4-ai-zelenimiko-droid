@@ -1,0 +1,64 @@
+# Transkript konverzacije - Analiza Klasa Ekvivalencije
+
+**Datum:** 8. April 2026.
+**Tema:** Testiranje softvera (Klase ekvivalencije i granične vrednosti)
+
+---
+
+## 👤 Korisnik (Prompt 1)
+Cao da li mozes da mi uradis klase ekvivalencije za zadatak 
+zadatak je sledeci Kompanije za prodaju IT opreme putem poste naplacuje postarinu i pakovanje 
+- 195 za sve poruzdbine koje vrednosti o 1500
+- 295 za sve porudzbine vrednosti preko 1500 a do 5000
+za porudzbine vrednosti preko 5000 postarina i pakovanje se ne naplacuju
+Definisati validne i nevalidne klase ekvivalencije njihove predstavnike i ocekivane izlaze
+
+---
+
+## 🤖 Gemini (Odgovor 1)
+Zdravo! Naravno, evo detaljne analize klasa ekvivalencije za tvoj zadatak. Prilikom testiranja softvera, klase ekvivalencije nam pomažu da smanjimo broj test primera tako što biramo predstavnike iz grupa koje bi sistem trebalo da obrađuje na isti način.
+
+### 1. Validne klase ekvivalencije
+| Opis klase | Opseg vrednosti ($x$) | Predstavnik | Očekivani izlaz (Poštarina) |
+| :--- | :--- | :--- | :--- |
+| Male porudžbine | $0 < x \le 1500$ | **750** | 195 |
+| Srednje porudžbine | $1500 < x \le 5000$ | **3000** | 295 |
+| Velike porudžbine | $x > 5000$ | **6000** | 0 (Besplatno) |
+
+### 2. Nevalidne klase ekvivalencije
+| Opis klase | Opseg vrednosti ($x$) | Predstavnik | Očekivani izlaz |
+| :--- | :--- | :--- | :--- |
+| Nula ili negativna vrednost | $x \le 0$ | **-50** | Poruka o grešci |
+| Nenumerički unos | Tekst, simboli | **"abc"** | Poruka o grešci |
+
+---
+
+## 👤 Korisnik (Prompt 2)
+Napisi mi takvu tableu samo malo detaljnije da bude veci pogled na sve mogucnosti koje mogu da se dese
+
+---
+
+## 🤖 Gemini (Odgovor 2)
+Razumem, proširićemo tabelu tako da obuhvati i **analizu graničnih vrednosti (BVA)** kako bismo pokrili sve kritične tačke.
+
+### Detaljna tabela test slučajeva
+
+| ID | Tip test slučaja | Opis scenarija | Ulazna vrednost ($x$) | Očekivani izlaz |
+| :--- | :--- | :--- | :--- | :--- |
+| **01** | **Validna klasa** | Minimalna pozitivna vrednost | 1 | 195 |
+| **02** | **Granična vrednost** | Gornja granica prve klase | **1500** | 195 |
+| **03** | **Granična vrednost** | Donja granica druge klase | **1501** | 295 |
+| **04** | **Validna klasa** | Sredina drugog opsega | 3200 | 295 |
+| **05** | **Granična vrednost** | Gornja granica druge klase | **5000** | 295 |
+| **06** | **Granična vrednost** | Donja granica treće klase | **5001** | 0 (Besplatno) |
+| **07** | **Validna klasa** | Veoma velika porudžbina | 100000 | 0 (Besplatno) |
+| **08** | **Nevalidna klasa** | Nulta vrednost | 0 | Greška |
+| **09** | **Nevalidna klasa** | Negativna vrednost | -50 | Greška |
+| **10** | **Nevalidna klasa** | Prazno polje | "" | Greška |
+| **11** | **Nevalidna klasa** | Pogrešan tip (Tekst) | "besplatno" | Greška |
+| **12** | **Nevalidna klasa** | Specijalni karakteri | 1500! | Greška |
+
+---
+
+## 👤 Korisnik (Prompt 3)
+napravi mi traskrip konverzacije sve sa mojim promptovima u .MD file
